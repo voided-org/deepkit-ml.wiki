@@ -7,6 +7,8 @@ In order to execute experiments on your working machine you need to install Dock
 - Install Docker CE for macOS: https://hub.docker.com/editions/community/docker-ce-desktop-mac
 - Install Docker CE for ubuntu: https://docs.docker.com/install/linux/docker-ce/ubuntu/
 
+For GPU support on Linux, you need at least Docker version 19.03.1
+
 ## 1. Download
 To use Deepkit on your computer, you need to download it first. https://github.com/deepkit/deepkit/releases
 Make sure to download the newest version.
