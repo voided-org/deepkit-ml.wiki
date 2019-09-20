@@ -1,0 +1,65 @@
+# Get started
+
+## Requirements
+
+In order to execute experiments on your working machine you need to install Docker.
+
+- Install Docker CE for macOS: https://hub.docker.com/editions/community/docker-ce-desktop-mac
+- Install Docker CE for ubuntu: https://docs.docker.com/install/linux/docker-ce/ubuntu/
+
+## 1. Download
+To use Deepkit on your computer, you need to download it first. https://github.com/deepkit/deepkit/releases
+Make sure to download the newest version.
+
+
+## 2. Install CLI tools
+
+Once the app is opened for the first time, you get asked to install the CLI tools that come with the app. Press yes to install it to `/usr/local/bin/deepkit`. You can now use `deepkit` in your terminal.
+
+## 3. Create first project
+
+### GUI
+
+Once the app is opened, press on the top left "+" button, then "Project". Enter the project name and choose the location of your source code (where your training code lives).
+
+### CLI
+
+You can do the same using the CLI tools. Change the working directory in your terminal to your project directory and execute `deepkit init`. The project name is automatically the name of your current directory.
+
+```
+cd ~/myprojet/project-wonderful
+deepkit init
+```
+
+### 4. Create your first experiment definition
+
+To execute an experiment, you need to tell Deepkit what your experiment is. This includes the command that needs to be executed, a Docker image name which will be used for that command, and optional (hyper)parameters, image instructions, etc.
+
+Create in your project directory the file `deepkit.yml`.
+
+```
+# deepkit.yml
+image: tensorflow/tensorflow:latest-gpu
+command: python model.py
+```
+
+That's the most minimal experiment definition. You can create several files `experiment-a.deepkit.yml` in your root project directory or in sub directories like `experiments/experiment-b.deepkit.yml`.
+
+### 5. Start the experiment
+
+Once at least one `deepkit.yml` has been created in your project directory, you can start the experiment either using the app or CLI. In the app you should choose your project on the left side and the press the play button. You can choose to run it locally or on your cluster.
+
+#### CLI
+Run in locally
+
+```
+$ cd ~/myprojet/project-wonderful
+$ ls -al
+-rw-r--r--  1 marc  staff    592 Sep 20 12:50 deepkit.yml
+-rw-r--r--  1 marc  staff   5152 Sep 17 20:22 model.py
+$ deepkit run
+```
+
+#### Cluster
+
+To execute an experiment on a cluster, you first have to create a cluster and nodes in it. You can read more about that topic in TBD.
