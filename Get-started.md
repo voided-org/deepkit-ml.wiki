@@ -39,11 +39,13 @@ Create in your project directory the file `deepkit.yml`.
 
 ```
 # deepkit.yml
-image: tensorflow/tensorflow:latest-gpu
-command: python model.py
+image: alpine
+command: ls -al && echo Hello World
 ```
 
 That's the most minimal experiment definition. You can create several files `experiment-a.deepkit.yml` in your root project directory or in sub directories like `experiments/experiment-b.deepkit.yml`.
+
+For more complex experiments that involve your own scripts, build process, parameters, resource assignments, GPU training etc., please see following article: [deepkit.yml / Experiment definition](https://github.com/deepkit/deepkit/wiki/deepkit.yml)
 
 ### 5. Start the experiment
 
@@ -56,7 +58,6 @@ Run in locally
 $ cd ~/myprojet/project-wonderful
 $ ls -al
 -rw-r--r--  1 marc  staff    592 Sep 20 12:50 deepkit.yml
--rw-r--r--  1 marc  staff   5152 Sep 17 20:22 model.py
 $ deepkit run
 ```
 
