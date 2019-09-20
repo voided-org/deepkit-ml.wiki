@@ -1,4 +1,4 @@
-# deepkit.yml / Experiment definition
+# Experiment definition
 
 
 tbd
