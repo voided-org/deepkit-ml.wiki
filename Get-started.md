@@ -9,16 +9,27 @@ In order to execute experiments on your working machine you need to install Dock
 
 For GPU support on Linux, you need at least Docker version 19.03.1
 
-## 1. Download
+## Download
 To use Deepkit on your computer, you need to download it first. https://github.com/deepkit/deepkit/releases
 Make sure to download the newest version.
 
+## Start it
 
-## 2. Install CLI tools
+On macOS, when you start for the first time a new version, you need to allow the execution of the app in System settings > Security & Privacy > General, press "Open anyway".
+
+On Linux, you need to start the app using your terminal:
+
+```
+cd ~/Downloads
+tar xf ./deepkit-*.tar.gz
+./deepkit-*/Deepkit
+```
+
+## Install CLI tools
 
 Once the app is opened for the first time, you get asked to install the CLI tools that come with the app. Press yes to install it to `/usr/local/bin/deepkit`. You can now use `deepkit` in your terminal.
 
-## 3. Create first project
+## Create first project
 
 ### GUI
 
@@ -33,7 +44,7 @@ cd ~/myprojet/project-wonderful
 deepkit init
 ```
 
-### 4. Create your first experiment definition
+### Create your first experiment definition
 
 To execute an experiment, you need to tell Deepkit what your experiment is. This includes the command that needs to be executed, a Docker image name which will be used for that command, and optional (hyper)parameters, image instructions, etc.
 
@@ -49,7 +60,7 @@ That's the most minimal experiment definition. You can create several files `exp
 
 For more complex experiments that involve your own scripts, build process, parameters, resource assignments, GPU training etc., please see following article: [deepkit.yml / Experiment definition](https://github.com/deepkit/deepkit/wiki/deepkit.yml)
 
-### 5. Start the experiment
+### Start the experiment
 
 Once at least one `deepkit.yml` has been created in your project directory, you can start the experiment either using the app or CLI. In the app you should choose your project on the left side and the press the play button. You can choose to run it locally or on your cluster.
 
