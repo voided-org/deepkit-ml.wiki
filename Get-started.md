@@ -63,7 +63,7 @@ For more complex experiments that involve your own scripts, build process, param
 
 ### Start the experiment
 
-Once at least one `deepkit.yml` has been created in your project directory, you can start the experiment either using the app or CLI. In the app you should choose your project on the left side and the press the play button. You can choose to run it locally or on your cluster.
+Once at least one `deepkit.yml` has been created in your project directory, you can start the experiment either using the app or CLI. In the app you should choose your project on the left side and the press then play button. You can choose to run it locally or on your cluster.
 
 #### CLI
 Run in locally
@@ -73,6 +73,9 @@ $ cd ~/myprojet/project-wonderful
 $ ls -al
 -rw-r--r--  1 marc  staff    592 Sep 20 12:50 deepkit.yml
 $ deepkit run
+
+# run it on your clusters. A free server is assigned automatically
+$ deepkit run -c
 ```
 
 #### Cluster
