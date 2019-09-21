@@ -15,7 +15,7 @@ Make sure to download the newest version.
 
 ## Start it
 
-On macOS, when you start for the first time a new version, you need to allow the execution of the app in System settings > Security & Privacy > General, press "Open anyway".
+On macOS, move the downloaded Deepkit.app into your Applications folder. Then when you start for the first time a new version, you need to allow the execution of the app in System settings > Security & Privacy > General, press "Open anyway".
 
 On Linux, you need to start the app using your terminal:
 
