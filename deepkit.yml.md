@@ -77,3 +77,65 @@ install:
 install_files:
     - requirements.txt
 ```
+
+#### `binds`
+
+If you run your experiment on a server and that server has big datasets mounted, you probably want to make them accessible in your experiments per default. You can do so using the `binds` option. It has the same structure as you know from Docker cli `-v`.
+
+```
+image: python:3.7
+binds:
+   - "/path/on/server:/path/in/experiment"
+```
+
+
+### Experiment
+
+#### `command`
+
+Beside `image` the `command` option is one of most important ones. You enter here the actual command that is executed for each experiment. You can enter regular shell commands. Most of the time you want to execute here you own script, like a python script or a pre-build (in `install`) binary.
+
+```
+image: python:3.7
+command: python script.py
+```
+
+
+#### `parameters`
+
+The `parameters` allows you to set a map of key-value pairs that you can read in your script or in the `command` section. You can overwrite those easily in the app or in the CLI.
+
+
+Use interpolation:
+```
+image: python:3.7
+parameters:
+    lr: 0.5
+command: python script.py --lr={{lr}}
+```
+
+Use the Python SDK:
+```
+image: python:3.7
+parameters:
+    lr: 0.5
+    batchsize: 32
+    optimizer: adam
+command: python script.py
+```
+
+```python
+import deepkit
+
+print(deepkit.floatparam('lr'))
+print(deepkit.intparam('batchsize'))
+print(deepkit.param('optimizer'))
+```
+
+Overwrite in the CLI:
+
+```
+$ deepkit run -p lr=0.3 -p batchsize=64
+```
+
+
