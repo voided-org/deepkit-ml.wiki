@@ -1,7 +1,7 @@
 # Experiment definition
 
 
-
+Example:
 ```
 # deepkit.yml
 
@@ -138,4 +138,62 @@ Overwrite in the CLI:
 $ deepkit run -p lr=0.3 -p batchsize=64
 ```
 
+
+#### `ignore`
+
+Per default all files are attached to experiment when you run `deepkit run` from your current working directory.
+Sometimes you don't want to add build data, temp files, or foreign data sets. To exclude files from an experiment you should use the `ignore` option.
+
+
+```
+ignore: 
+   - dist/
+   - **/*.zip
+command: python model.py
+```
+
+
+#### `output`
+
+Beside analytical outputs that are sent using the Deepkit Python SDK, you can also add artifacts/output files at the end of your experiment. Those output files can be anything: images, weights, zips. Per default nothing is added to the experiment once started.
+
+```
+image: python:3.7
+output:
+   - saved_weights/
+command: python model.py
+```
+
+
+#### `resources`
+
+Resources come into play when you execute the experiment on the cluster. The cluster finds a server/node that can satisfy your resources definition and executes the experiment on it.
+
+You can limit or request minimum resources of CPU, Memory and GPUs. Per default the whole machine is reserved (except GPUs, which need to be requested explicitly)
+
+
+Request exactly 5 CPU cores, 5GB memory and 1 GPU core:
+```
+resources:
+    cpu: 5
+    memory: 5
+    gpu: 1
+```
+
+Request at min 4 up to 12 CPU cores, min 5 and max 10 GB memory and one GPU with at least 5GB ram.
+```
+resources:
+    minCpu: 4
+    maxCpu: 12
+    minMemory: 5
+    maxMemory: 12
+    gpu: 1
+    minGpuMemory: 5
+```
+
+You can specify all resources also in the CLI:
+
+```
+$ deepkit run --minCpu 4 --gpu 1
+```
 
