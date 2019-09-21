@@ -56,7 +56,8 @@ image: alpine
 command: ls -al && echo Hello World
 ```
 
-That's the most minimal experiment definition. You can create several files `experiment-a.deepkit.yml` in your root project directory or in sub directories like `experiments/experiment-b.deepkit.yml`.
+That's the most minimal experiment definition. Per default all your files in that directory will be added to your experiment. Use `ignore` to ignore certain files.
+You can create several files `experiment-a.deepkit.yml` in your root project directory or in sub directories like `experiments/experiment-b.deepkit.yml`.
 
 For more complex experiments that involve your own scripts, build process, parameters, resource assignments, GPU training etc., please see following article: [deepkit.yml / Experiment definition](https://github.com/deepkit/deepkit/wiki/deepkit.yml)
 
