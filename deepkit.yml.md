@@ -180,6 +180,16 @@ resources:
     gpu: 1
 ```
 
+
+Request at least 4 CPU cores, 4 GB memory and at least 2 GPU cores. The rest of server resources are automatically assigned, so that basically reserves the whole machine:
+```
+resources:
+    minCpu: 4
+    minMemory: 4
+    minGpu: 2
+```
+
+
 Request at min 4 up to 12 CPU cores, min 5 and max 10 GB memory and one GPU with at least 5GB ram.
 ```
 resources:
